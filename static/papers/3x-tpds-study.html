@@ -7,28 +7,28 @@
 <meta name="description" content="An exploratory multiple-case study of 3x, an executable model of the Toyota Product Development System for software teams of language-model agents and a human Decision Owner.">
 <title>Modeling the Toyota Product Development System in Software Engineering: An Exploratory Multiple-Case Study of 3x</title>
 <style>
-  @page { size: letter; margin: 0.75in 0.7in 0.85in; @bottom-center { content: counter(page); font: 9pt Charter, Georgia, serif; } }
-  @page :first { @bottom-center { content: none; } }
+  @page { size: letter; margin: 0.55in 0.7in; }
   :root { --ink: #111; --muted: #444; --rule: #999; --link: #1a3f7a; }
   * { box-sizing: border-box; }
   html { background: #e8e6e1; }
-  body { margin: 0; color: var(--ink); font: 10pt/1.42 Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, serif; hyphens: auto; -webkit-hyphens: auto; }
-  .page { max-width: 8.5in; margin: 2rem auto; padding: 0.75in 0.7in 0.85in; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
+  body { margin: 0; color: var(--ink); font: 10pt/1.33 Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, serif; hyphens: auto; -webkit-hyphens: auto; }
+  .page { display: flex; flex-direction: column; max-width: 8.5in; min-height: 11in; margin: 1.5rem auto; padding: .55in .7in .55in; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
+  .folio { margin-top: auto; padding-top: 12pt; color: var(--muted); font-size: 9pt; text-align: center; }
   a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .status { font: 8pt/1.3 Helvetica, Arial, sans-serif; color: var(--muted); display: flex; justify-content: space-between; border-bottom: .5pt solid var(--rule); padding-bottom: 4pt; margin-bottom: 18pt; }
+  .status { font: 8pt/1.3 Helvetica, Arial, sans-serif; color: var(--muted); display: flex; justify-content: space-between; border-bottom: .5pt solid var(--rule); padding-bottom: 4pt; margin-bottom: 12pt; }
   h1 { font-size: 17pt; line-height: 1.2; text-align: center; margin: 0 0 12pt; font-weight: 700; }
-  .authors { display: flex; justify-content: center; flex-wrap: wrap; gap: 6pt 28pt; text-align: center; margin-bottom: 14pt; }
+  .authors { display: flex; justify-content: center; flex-wrap: wrap; gap: 6pt 18pt; text-align: center; margin-bottom: 10pt; }
   .author { font-size: 10.5pt; }
   .author span { display: block; font-size: 8.5pt; color: var(--muted); font-style: italic; }
-  .abstract { margin: 0 .35in 10pt; font-size: 9pt; text-align: justify; }
+  .abstract { margin: 0 .2in 8pt; font-size: 9pt; text-align: justify; }
   .abstract h2, .frontmatter h2 { font: 700 9pt Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 3pt; border: 0; }
-  .keywords { margin: 0 .35in 14pt; font-size: 8.5pt; }
+  .keywords { margin: 0 .2in 10pt; font-size: 8.5pt; }
   .keywords b { font-family: Helvetica, Arial, sans-serif; }
   hr.split { border: 0; border-top: .5pt solid var(--rule); margin: 0 0 12pt; }
-  .cols { text-align: justify; }
-  .cols > section { column-count: 2; column-gap: .3in; }
-  @media print { .cols { column-count: 2; column-gap: .3in; } .cols > section { column-count: 1; } }
+  .cols { column-count: 2; column-gap: .3in; text-align: justify; }
+  h2, h3 { text-align: left; }
+  p, li { orphans: 2; widows: 2; }
   .cols > section > h2, .cols h2 { font: 700 10pt Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: .03em; margin: 12pt 0 4pt; break-after: avoid; }
   .cols h3 { font: 700 9.5pt Helvetica, Arial, sans-serif; margin: 9pt 0 3pt; break-after: avoid; }
   .cols h4 { font-size: 10pt; font-style: italic; font-weight: 400; margin: 6pt 0 2pt; display: inline; }
@@ -38,8 +38,7 @@
   li { margin: 1.5pt 0; }
   .prop { margin: 4pt 0; padding: 3pt 6pt; border-left: 1.5pt solid #555; font-size: 9.5pt; text-indent: 0; }
   .wide { column-span: all; margin: 8pt 0 10pt; }
-  .table { margin: 8pt 0; }
-  @media print { .table { break-inside: avoid; } .wide { break-before: page; } }
+  .table { margin: 8pt 0; break-inside: avoid; }
   table { border-collapse: collapse; width: 100%; font-size: 8pt; line-height: 1.3; text-align: left; hyphens: manual; }
   caption { caption-side: top; font-size: 8.5pt; text-align: left; margin-bottom: 4pt; }
   caption b { font-family: Helvetica, Arial, sans-serif; }
@@ -56,22 +55,28 @@
   .refs li::before { content: "[" counter(ref) "] "; display: inline-block; width: 2.2em; text-indent: 0; }
   .backmatter p { font-size: 9pt; }
   .backmatter h4 { font-size: 9pt; }
-  @media (max-width: 760px) {
-    .page { margin: 0; padding: 1.2rem; box-shadow: none; }
-    .cols, .cols > section { column-count: 1; }
+  @media screen and (max-width: 760px) {
+    .page { min-height: 0; margin: 0; padding: 1.2rem; box-shadow: none; }
+    .page + .page { border-top: 1px solid var(--rule); }
+    .cols { column-count: 1; text-align: left; }
     .abstract, .keywords { margin-inline: 0; }
+    .abstract { text-align: left; }
+    .status { gap: 1em; }
+    .status span:last-child { text-align: right; }
     .table { overflow-x: auto; }
-    table { min-width: 34rem; }
+    .wide table { min-width: 34rem; }
   }
   @media print {
     html { background: none; }
-    .page { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    .page { min-height: 9.9in; max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    .page + .page { break-before: page; }
     a { color: inherit; }
   }
 </style>
 </head>
 <body>
-<div class="page">
+<main>
+<article class="page">
 
 <div class="status"><span>Working draft v2 &middot; 9 December 2026 &middot; Not peer reviewed</span><span>Giant Computer Co. &middot; 3x</span></div>
 
@@ -107,6 +112,12 @@
 </ol>
 </section>
 
+</div>
+<footer class="folio" aria-label="Page 1">1</footer>
+</article>
+
+<article class="page">
+<div class="cols">
 <section aria-labelledby="s2">
 <h2 id="s2">2 Background and related work</h2>
 <h3>2.1 The Toyota Product Development System</h3>
@@ -139,6 +150,12 @@
 <p class="noindent"><b>Entities and state.</b> Agents are durable language-model processes in the Pi harness that communicate over agent-to-agent messages. Shared state lives in the obeya and in the repositories. A run starts with a brief, a base commit, tools and access to people, and a model configuration. <b>Scheduling.</b> No central dispatcher exists. Assignments, check results and answered cards wake the next owner. <b>Rules encoded vs. enforced.</b> Prompts and skills <em>ask</em> for behaviors such as exploring options. Tools <em>enforce</em> others, such as write ownership and refusal to deliver an unchecked SHA. We report the two separately (&sect;5). <b>Adaptation.</b> Retrospectives change the factory between cases. The early cases used an SSSF builder; later ones used area owners directly. The study stage and card notifications were added during the corpus. The 13 cases are therefore not replicates of one fixed implementation.</p>
 </section>
 
+</div>
+<footer class="folio" aria-label="Page 2">2</footer>
+</article>
+
+<article class="page">
+<div class="cols">
 <section aria-labelledby="s4">
 <h2 id="s4">4 Method</h2>
 <h3>4.1 Design</h3>
@@ -174,6 +191,12 @@
 </div>
 </section>
 
+</div>
+<footer class="folio" aria-label="Page 3">3</footer>
+</article>
+
+<article class="page">
+<div class="cols">
 <section aria-labelledby="s5">
 <h2 id="s5">5 Results</h2>
 <h3>5.1 Overview</h3>
@@ -208,7 +231,16 @@
 <h3>5.4 P3: Customer evidence</h3>
 <p class="noindent"><b>Supported once; otherwise untested.</b> In Short links 1, every target was green, but a customer-agent session before delivery showed that the persona would not share codes, because teammates could not resolve them. One real story question to the DO confirmed that teammates were intended users. That is a scope gap every test missed. Short links 2 reused that evidence and settled sharing up front. Short links 2, however, had no live customer session, and in the first two cases every customer answer was delegated to the Operator. Customer claims in those cases are assumed.</p>
 
-<h3>5.5 P4: Reachable authority</h3>
+</section>
+
+</div>
+<footer class="folio" aria-label="Page 4">4</footer>
+</article>
+
+<article class="page">
+<div class="cols">
+<section aria-labelledby="p4">
+<h3 id="p4">5.5 P4: Reachable authority</h3>
 <p class="noindent"><b>Supported by theoretical replication.</b> All three non-deliveries depended on people or systems the team could not reach.</p>
 <ul>
   <li><b>Genesis Durable 2</b> stopped at preflight, because the required evidence depended on external owners.</li>
@@ -240,7 +272,16 @@
 <p class="noindent"><b>Model capability, not organization.</b> The underlying models are strong. Gains attributed to practices may instead come from model capability, and from prompt and tool defaults. The SSSF editor pilot used the same engineering model (Claude Opus 5.5) and still showed the same failure modes as 3x's first version. This suggests the human review round, not the workflow, closed the gap.</p>
 <p><b>Operator skill.</b> One Operator, who was also the DO in most cases, ran every case and repaired the factory between them. Low intervention counts may reflect the Operator's growing familiarity with the system, not its autonomy.</p>
 <p><b>Task selection.</b> Most deliveries were small, greenfield or tool-building tasks in repositories the DO owned. All three non-deliveries involved external systems. P4 and task difficulty are confounded.</p>
-<h3>7.2 Implications for human teams</h3>
+</section>
+
+</div>
+<footer class="folio" aria-label="Page 5">5</footer>
+</article>
+
+<article class="page">
+<div class="cols">
+<section aria-labelledby="implications">
+<h3 id="implications">7.2 Implications for human teams</h3>
 <p class="noindent">The practices with the most direct evidence are cheap and need no agents: probe a risky interface with both sides before building in depth; have someone who did not build a change check the exact revision from a clean checkout; and state the deliverable and the limit of its evidence before starting. The waiting times in Table&nbsp;3 also suggest a TPDS lesson about the chief engineer that predates agents. A design organization moves at the speed of its decisions, so authority must be reachable and its decisions few.</p>
 </section>
 
@@ -272,6 +313,15 @@
 <p class="noindent"><b><i>Competing interests.</i></b> The authors built and operate 3x.</p>
 </section>
 
+
+
+</div>
+
+<footer class="folio" aria-label="Page 6">6</footer>
+</article>
+
+<article class="page">
+<div class="cols">
 <section aria-labelledby="refs">
 <h2 id="refs">References</h2>
 <ol class="refs">
@@ -292,7 +342,6 @@
   <li id="r15">disler. Super Simple Software Factory. <a href="https://github.com/disler/super-simple-software-factory">github.com/disler/super-simple-software-factory</a>, commit <code>de31374</code>.</li>
 </ol>
 </section>
-
 </div>
 
 <section class="wide" aria-labelledby="appA">
@@ -319,7 +368,8 @@
 </table>
 </div>
 </section>
-
-</div>
+<footer class="folio" aria-label="Page 7">7</footer>
+</article>
+</main>
 </body>
 </html>
