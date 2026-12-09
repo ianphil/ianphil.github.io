@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ian Philpot; Pi 1.8.0 with GPT 6.2 Sol; Pi 1.8.0 with Claude Opus 5.5">
+<meta name="description" content="An exploratory multiple-case study of 3x, an executable model of the Toyota Product Development System for software teams of language-model agents and a human Decision Owner.">
+<title>Modeling the Toyota Product Development System in Software Engineering: An Exploratory Multiple-Case Study of 3x</title>
+<style>
+  @page { size: letter; margin: 0.75in 0.7in 0.85in; @bottom-center { content: counter(page); font: 9pt Charter, Georgia, serif; } }
+  @page :first { @bottom-center { content: none; } }
+  :root { --ink: #111; --muted: #444; --rule: #999; --link: #1a3f7a; }
+  * { box-sizing: border-box; }
+  html { background: #e8e6e1; }
+  body { margin: 0; color: var(--ink); font: 10pt/1.42 Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, serif; hyphens: auto; -webkit-hyphens: auto; }
+  .page { max-width: 8.5in; margin: 2rem auto; padding: 0.75in 0.7in 0.85in; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .status { font: 8pt/1.3 Helvetica, Arial, sans-serif; color: var(--muted); display: flex; justify-content: space-between; border-bottom: .5pt solid var(--rule); padding-bottom: 4pt; margin-bottom: 18pt; }
+  h1 { font-size: 17pt; line-height: 1.2; text-align: center; margin: 0 0 12pt; font-weight: 700; }
+  .authors { display: flex; justify-content: center; flex-wrap: wrap; gap: 6pt 28pt; text-align: center; margin-bottom: 14pt; }
+  .author { font-size: 10.5pt; }
+  .author span { display: block; font-size: 8.5pt; color: var(--muted); font-style: italic; }
+  .abstract { margin: 0 .35in 10pt; font-size: 9pt; text-align: justify; }
+  .abstract h2, .frontmatter h2 { font: 700 9pt Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 3pt; border: 0; }
+  .keywords { margin: 0 .35in 14pt; font-size: 8.5pt; }
+  .keywords b { font-family: Helvetica, Arial, sans-serif; }
+  hr.split { border: 0; border-top: .5pt solid var(--rule); margin: 0 0 12pt; }
+  .cols { text-align: justify; }
+  .cols > section { column-count: 2; column-gap: .3in; }
+  @media print { .cols { column-count: 2; column-gap: .3in; } .cols > section { column-count: 1; } }
+  .cols > section > h2, .cols h2 { font: 700 10pt Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: .03em; margin: 12pt 0 4pt; break-after: avoid; }
+  .cols h3 { font: 700 9.5pt Helvetica, Arial, sans-serif; margin: 9pt 0 3pt; break-after: avoid; }
+  .cols h4 { font-size: 10pt; font-style: italic; font-weight: 400; margin: 6pt 0 2pt; display: inline; }
+  p { margin: 0; text-indent: 1.3em; }
+  h2 + p, h3 + p, .noindent, figure + p, .table + p, ol + p, ul + p { text-indent: 0; }
+  ul, ol { margin: 3pt 0 4pt; padding-left: 1.4em; }
+  li { margin: 1.5pt 0; }
+  .prop { margin: 4pt 0; padding: 3pt 6pt; border-left: 1.5pt solid #555; font-size: 9.5pt; text-indent: 0; }
+  .wide { column-span: all; margin: 8pt 0 10pt; }
+  .table { margin: 8pt 0; }
+  @media print { .table { break-inside: avoid; } .wide { break-before: page; } }
+  table { border-collapse: collapse; width: 100%; font-size: 8pt; line-height: 1.3; text-align: left; hyphens: manual; }
+  caption { caption-side: top; font-size: 8.5pt; text-align: left; margin-bottom: 4pt; }
+  caption b { font-family: Helvetica, Arial, sans-serif; }
+  thead tr { border-top: 1pt solid #000; border-bottom: .5pt solid #000; }
+  tbody tr:last-child { border-bottom: 1pt solid #000; }
+  th, td { padding: 2.5pt 4pt; vertical-align: top; }
+  th { font-weight: 700; }
+  tbody th { font-weight: 400; font-style: italic; }
+  td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tnote { font-size: 7.5pt; color: var(--muted); margin-top: 3pt; text-indent: 0; text-align: left; }
+  code { font: 8.5pt Menlo, Consolas, monospace; }
+  .refs { font-size: 8.3pt; padding-left: 0; list-style: none; counter-reset: ref; text-align: left; }
+  .refs li { counter-increment: ref; padding-left: 2.2em; text-indent: -2.2em; margin: 2pt 0; }
+  .refs li::before { content: "[" counter(ref) "] "; display: inline-block; width: 2.2em; text-indent: 0; }
+  .backmatter p { font-size: 9pt; }
+  .backmatter h4 { font-size: 9pt; }
+  @media (max-width: 760px) {
+    .page { margin: 0; padding: 1.2rem; box-shadow: none; }
+    .cols, .cols > section { column-count: 1; }
+    .abstract, .keywords { margin-inline: 0; }
+    .table { overflow-x: auto; }
+    table { min-width: 34rem; }
+  }
+  @media print {
+    html { background: none; }
+    .page { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="status"><span>Working draft v2 &middot; 9 December 2026 &middot; Not peer reviewed</span><span>Giant Computer Co. &middot; 3x</span></div>
+
+<h1>Modeling the Toyota Product Development System in Software Engineering: An Exploratory Multiple-Case Study of 3x</h1>
+
+<div class="authors">
+  <div class="author">Ian Philpot<span>Giant Computer Co.<br>Decision Owner and principal investigator</span></div>
+  <div class="author">Pi 1.8.0 with GPT 6.2 Sol<span>AI research collaborator<br><code>chatgpt/gpt-6.2-sol</code></span></div>
+  <div class="author">Pi 1.8.0 with Claude Opus 5.5<span>AI reviewer and reviser<br><code>github/claude-opus-5.5</code></span></div>
+</div>
+
+<section class="abstract" aria-labelledby="abstract">
+  <h2 id="abstract">Abstract</h2>
+  <p class="noindent"><b>Context.</b> The Toyota Product Development System (TPDS) treats development as the creation of knowledge about what to build. Software practice has borrowed heavily from Toyota's production system, and much less from its development system. Language-model agents make it practical to enact development roles as software. <b>Objective.</b> We ask which TPDS-derived practices show a credible benefit when a mixed team of agents and one human enacts them on real repositories, where those practices fail, and what evidence would justify trying them with a human software team. <b>Method.</b> An exploratory multiple-case study of 13 project records produced by 3x, an executable model of a TPDS-style organization. The data are event stores, retrospectives, repository histories and independent check reports. We supplement the cases with two unblinded output comparisons against a sequential agent workflow (SSSF). <b>Results.</b> Ten cases reached an accepted repository delivery and three did not. Probing an interface early exposed integration defects that component tests missed in two of two cases where it was used. Non-builder checks at an exact revision found defects in every case where they were recorded, but their severity was misjudged once. Elapsed time in the longest cases was dominated by waiting for the human Decision Owner. All three non-deliveries depended on people or systems outside the team's reach. <b>Conclusion.</b> The evidence supports a bounded pilot of three practices with a human team: an early interface probe, a fresh-checkout check by a non-builder, and an explicit statement of the deliverable and its evidence boundary. It does not show that 3x produces better software than a task-queue workflow.</p>
+</section>
+<p class="keywords"><b>Keywords:</b> Toyota Product Development System; set-based concurrent engineering; chief engineer; obeya; generative agent-based modeling; LLM agents; software process; case study</p>
+<hr class="split">
+
+<div class="cols">
+
+<section aria-labelledby="s1">
+<h2 id="s1">1 Introduction</h2>
+<p>Lean software development took its vocabulary mostly from the Toyota Production System: flow, waste and pull applied to a delivery pipeline [3]. But the work before the pipeline is design. Source code is the design, and compiling and deploying it is manufacturing [5]. Toyota manages design with a separate system, the TPDS [1, 2]. That system is organized around a chief engineer accountable for the whole product, a shared room (<em>obeya</em>) where decisions and evidence are visible, and set-based concurrent engineering (SBCE), which keeps alternatives open until evidence eliminates them [1, 2].</p>
+<p>Language-model agents can now hold development roles, act on real tools and leave an auditable trail. That makes it possible to build an <em>executable model</em> of a development organization: one whose consequences are real commits, failed tests and merged pull requests rather than simulated outcomes [10]. 3x is such a model. It assigns a Chief Engineer agent to each project, Functional Engineer agents to its areas, and a human Decision Owner to product authority.</p>
+<p>This paper reports what 3x has shown so far. Its bet concerns software <em>quality</em>: whether agents that own a customer problem produce better results than agents working through a queue of implementation tasks. That comparison has not yet been run fairly, so we ask a narrower question.</p>
+<p class="prop"><b>RQ.</b> Which TPDS-derived practices show a credible benefit when enacted by a mixed agent&ndash;human team on real repositories, where do they break down, and what evidence would justify a pilot with a human software team?</p>
+<p class="noindent">Our contributions are:</p>
+<ol>
+  <li>a description of 3x as an executable organizational model, mapped to TPDS practices (&sect;3);</li>
+  <li>a case-study analysis of 13 project records against four propositions, with rival explanations (&sect;5);</li>
+  <li>two output comparisons against an alternative agent workflow, with their limits stated (&sect;6);</li>
+  <li>a design for the prospective studies that could answer the comparative question (&sect;9).</li>
+</ol>
+</section>
+
+<section aria-labelledby="s2">
+<h2 id="s2">2 Background and related work</h2>
+<h3>2.1 The Toyota Product Development System</h3>
+<p class="noindent">Morgan and Liker describe the TPDS as three interacting subsystems: process, people and tools [1]. Three elements matter here. The <em>chief engineer</em> has little formal authority over the functional engineers, yet is &ldquo;the one person charged with the success&rdquo; of the vehicle: its customer-defined value, concept, architecture and targets [1, ch. 7]. <em>SBCE</em> explores several solutions per subsystem, attacks them with cheap analyses and tests, records the results as trade-off curves, and converges only after a solution is proven [2, ch. 4]. Underneath it is the principle of <em>compatibility before completion</em>: engineers study how designs interact at their interfaces before any single design is finished [1, ch. 4]. The <em>obeya</em> is a shared room where targets, status and problems are visible to the whole program.</p>
+<p>Poppendieck and Poppendieck carried set-based development into software, framing it as communicating constraints rather than choices [3, ch. 2]. Reinertsen supplies an economic argument: cheap experiments make more options worth buying [4]. None of these works reports agent teams.</p>
+<h3>2.2 Agent-based models of development teams</h3>
+<p class="noindent">Agent-based models of software and product teams predate language models. Spasic and Onggo calibrated a process model at AVL against historical project data and validated it on project duration [13]. Peri&scaron;i&cacute; et al. reviewed simulators of product-development teams and found that many reported no validation. Some of those validated used the same data for calibration and validation [14]. 3x faces the same risk, because the runs studied here also shaped the model (&sect;8).</p>
+<h3>2.3 Generative agent-based modeling</h3>
+<p class="noindent">Generative agents use a language model to choose actions in context. Park et al. evaluated believability in two stages: a controlled evaluation of individual behaviors, and an end-to-end evaluation of the group [9]. We adopt that separation. Concordia separates agents' attempted actions from what the environment allows, and describes grounding actions in digital tools [10]. 3x is a grounded model in this sense, except that the environment is not simulated: Git, test runners and GitHub decide what happens. Reviews of LLM-augmented models point to open problems in role design, data and validation [11, 12]. We contribute a case where the outcome variable is a real software artifact.</p>
+</section>
+
+<section aria-labelledby="s3">
+<h2 id="s3">3 The 3x model</h2>
+<p class="noindent">3x models an <em>organization of work</em>, not the cognition of engineers. We describe it using the ODD protocol (Overview, Design concepts, Details) as a checklist [8]. Table&nbsp;1 maps TPDS elements to their 3x counterparts.</p>
+<div class="table">
+<table>
+  <caption><b>Table 1.</b> TPDS elements and their representation in 3x.</caption>
+  <thead><tr><th>TPDS element</th><th>3x representation</th></tr></thead>
+  <tbody>
+    <tr><th>Chief engineer</th><td>Chief Engineer (CE) agent per project: customer discovery, concept paper, targets, area breakdown, interface pins, integration.</td></tr>
+    <tr><th>Functional engineers</th><td>Seven shared Functional Engineer agents by specialty. Each owns one area in its own Git worktree.</td></tr>
+    <tr><th>Customer / program authority</th><td>Human Decision Owner (DO). Agrees targets, answers decision cards, accepts delivery, merges.</td></tr>
+    <tr><th>Obeya</th><td>Per-project SQLite store with web UI: concept paper, one wall per area, decision cards, full event log.</td></tr>
+    <tr><th>SBCE / compatibility before completion</th><td>Optional study stage for uncertain interfaces: areas post option sets with prototypes and limit tests; CE builds a fit grid and pins an interface inside the overlap.</td></tr>
+    <tr><th>Trade-off curves</th><td>Per-specialty trade-off books carried across projects.</td></tr>
+    <tr><th>Testing and validation</th><td>A non-builder checks the exact commit from a fresh clone and does a fresh-user walkthrough. Tools refuse to deliver an unchecked revision.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="noindent"><b>Entities and state.</b> Agents are durable language-model processes in the Pi harness that communicate over agent-to-agent messages. Shared state lives in the obeya and in the repositories. A run starts with a brief, a base commit, tools and access to people, and a model configuration. <b>Scheduling.</b> No central dispatcher exists. Assignments, check results and answered cards wake the next owner. <b>Rules encoded vs. enforced.</b> Prompts and skills <em>ask</em> for behaviors such as exploring options. Tools <em>enforce</em> others, such as write ownership and refusal to deliver an unchecked SHA. We report the two separately (&sect;5). <b>Adaptation.</b> Retrospectives change the factory between cases. The early cases used an SSSF builder; later ones used area owners directly. The study stage and card notifications were added during the corpus. The 13 cases are therefore not replicates of one fixed implementation.</p>
+</section>
+
+<section aria-labelledby="s4">
+<h2 id="s4">4 Method</h2>
+<h3>4.1 Design</h3>
+<p class="noindent">This is an exploratory, embedded multiple-case study [6, ch. 2]. The unit of analysis is a <em>project record</em>: one 3x project from problem to closure. Messages, commits and closure events are embedded units within it. Genesis Durable's second record counts separately because it used a fresh baseline. Reopened follow-ups within a record do not add cases. Earlier spikes without a project record are excluded.</p>
+<p>Following Yin's replication logic, we state propositions and look for cases that confirm them (<em>literal replication</em>) or fail for reasons a proposition predicts (<em>theoretical replication</em>) [6, ch. 2]. Because the study is exploratory, the propositions were articulated <em>after</em> the cases ran, from the 3x concept paper and the TPDS literature. They are hypotheses to test prospectively, not confirmed findings.</p>
+<p class="prop"><b>P1</b> (compatibility before completion). Exercising an interface with both producer and consumer before depth implementation exposes defects that component tests miss.<br>
+<b>P2</b> (independent check). A non-builder checking the exact revision from a fresh checkout finds defects the builders did not.<br>
+<b>P3</b> (customer evidence). Evidence from the customer, separate from tests, changes what is built.<br>
+<b>P4</b> (reachable authority). Progress depends on decision makers and service owners the team can reach. Where they are unreachable, the run fails regardless of engineering capacity.</p>
+<h3>4.2 Data</h3>
+<p class="noindent">The sources are (i) per-project obeya event stores; (ii) case and factory retrospectives; (iii) Git and GitHub histories, against which we checked every reported hosted merge; and (iv) independent check reports and recorded fault probes. We did not rerun live model calls for this paper. Local fast-forwards are taken from closure records, not re-inspected. Process times and interventions come from factory retros and are available for 9 of 13 cases.</p>
+<h3>4.3 Levels of evidence</h3>
+<p class="noindent">Following Park et al.'s separation of controlled and end-to-end evaluation [9], we classify each claim at one of three levels:</p>
+<ol>
+  <li><b>L1 Delivery:</b> an accepted change reached a repository.</li>
+  <li><b>L2 Checked behavior:</b> a non-builder reproduced a result at a known revision.</li>
+  <li><b>L3 Customer usefulness:</b> the result helped a person accomplish the intended task.</li>
+</ol>
+<p class="noindent">Synthetic cases and model judgments can expose failure modes but cannot establish L3. No case in this corpus reaches L3.</p>
+<h3>4.4 Analysis and quality tactics</h3>
+<p class="noindent">We used pattern matching against the propositions and explicitly addressed rival explanations [6, ch. 5]. Table&nbsp;2 lists the tactics we applied for Yin's four design tests and those we could not apply.</p>
+<div class="table">
+<table>
+  <caption><b>Table 2.</b> Case-study quality tactics [6].</caption>
+  <thead><tr><th>Test</th><th>Applied</th><th>Not applied</th></tr></thead>
+  <tbody>
+    <tr><th>Construct validity</th><td>Multiple sources (events, retros, Git); chain of evidence via linked retros and SHAs</td><td>Draft review by independent key informants</td></tr>
+    <tr><th>Internal validity</th><td>Pattern matching; rival explanations (&sect;7)</td><td>Controlled comparison</td></tr>
+    <tr><th>External validity</th><td>Replication logic across 13 cases</td><td>Cases outside one DO and repository set</td></tr>
+    <tr><th>Reliability</th><td>Case inventory; public PRs; playbook for comparisons</td><td>Event stores not published</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="s5">
+<h2 id="s5">5 Results</h2>
+<h3>5.1 Overview</h3>
+<p class="noindent">Ten of 13 cases reached L1 delivery: seven as merged pull requests and three as local fast-forwards (Appendix&nbsp;A). Every delivery was checked by a non-builder at the delivered SHA (L2). Three cases closed without delivery. Table&nbsp;3 shows process measures where they were recorded.</p>
+<div class="table">
+<table>
+  <caption><b>Table 3.</b> Process measures from factory retros. &ldquo;&mdash;&rdquo; = not recorded.</caption>
+  <thead><tr><th>Case</th><th>First runnable</th><th>To delivery</th><th>Interv.</th></tr></thead>
+  <tbody>
+    <tr><th>Mock users</th><td class="n">6 min</td><td class="n">~15 min</td><td class="n">&mdash;</td></tr>
+    <tr><th>Short links 1</th><td class="n">3 min</td><td class="n">~19 min</td><td class="n">2</td></tr>
+    <tr><th>Short links 2</th><td class="n">&mdash;</td><td class="n">~9 min</td><td class="n">3</td></tr>
+    <tr><th>Mock agents</th><td class="n">19 min</td><td class="n">~50 min</td><td class="n">0</td></tr>
+    <tr><th>Mock-agent evals</th><td class="n">7 min</td><td class="n">~38 min</td><td class="n">0</td></tr>
+    <tr><th>Obeya sets</th><td class="n">12 min</td><td class="n">19 min</td><td class="n">0</td></tr>
+    <tr><th>Agent cost</th><td class="n">&mdash;</td><td class="n">11 min</td><td class="n">0</td></tr>
+    <tr><th>Regression harness</th><td class="n">&mdash;</td><td class="n">2.8 h</td><td class="n">0</td></tr>
+    <tr><th>Fixed-reply Clef</th><td class="n">10.3 h</td><td class="n">10.8 h</td><td class="n">3</td></tr>
+  </tbody>
+</table>
+<p class="tnote">&ldquo;To delivery&rdquo; is problem to close, PR or delivery card, as each retro recorded it. Interventions are Operator acts in the team's work; short-links interventions were all traced to 3x defects or delegation.</p>
+</div>
+<p>Small, well-framed cases reached runnable evidence in minutes. The two long cases were long because they waited on the Decision Owner. About 1.5 h of the regression harness's 2.8 h was spent waiting on the DO's first three cards. In Fixed-reply Clef, 10 h 7 min of 10 h 46 min was one unanswered card.</p>
+
+<h3>5.2 P1: Compatibility before completion</h3>
+<p class="noindent"><b>Supported in two of two cases.</b> In the regression harness, testing alternative producer and consumer shapes together revealed a row-shape mismatch before depth implementation. The fit grid reported eight conflicting combinations, but they reflected one underlying problem, not eight prevented defects. Integration still failed afterwards, because tests read shared live keys that the study had not covered. In Fixed-reply Clef, a reader accepted the proposed data shape yet silently decoded zero new rows. A tested mapping then preserved the valid rows and caught a deliberately planted failure.</p>
+<p>The probe was not free. The regression study stage cost $31.43 of the case's $102.98 LiteLLM list-price spend (30%), excluding the product's own untagged evaluation calls. Rival explanation: any early producer&ndash;consumer test, not a full option set, may yield the same benefit. These cases cannot separate the two.</p>
+
+<h3>5.3 P2: Independent check</h3>
+<p class="noindent"><b>Supported, with a severity-judgment failure.</b> In Fixed-reply Clef, a fresh-checkout check found tests that depended on Git history. Delivery review then caught personal checkout paths, first in proposed files and then in the history about to be published. A clean commit with an identical tree was rechecked before publication. In the editor case, the checker identified an exact tie that could yield <code>KEEP</code>, and a stopped batch that exited successfully. It graded both <em>minor</em>. The human reviewer judged them blockers because they defeated the tool's purpose, and they were fixed and rechecked. So the checker found the defects but misjudged how serious they were, and human judgment decided what got fixed.</p>
+
+<h3>5.4 P3: Customer evidence</h3>
+<p class="noindent"><b>Supported once; otherwise untested.</b> In Short links 1, every target was green, but a customer-agent session before delivery showed that the persona would not share codes, because teammates could not resolve them. One real story question to the DO confirmed that teammates were intended users. That is a scope gap every test missed. Short links 2 reused that evidence and settled sharing up front. Short links 2, however, had no live customer session, and in the first two cases every customer answer was delegated to the Operator. Customer claims in those cases are assumed.</p>
+
+<h3>5.5 P4: Reachable authority</h3>
+<p class="noindent"><b>Supported by theoretical replication.</b> All three non-deliveries depended on people or systems the team could not reach.</p>
+<ul>
+  <li><b>Genesis Durable 2</b> stopped at preflight, because the required evidence depended on external owners.</li>
+  <li><b>LiteLLM + Keycloak</b> staged useful fixtures but could not verify its runtime target or produce a reviewable revision.</li>
+  <li><b>Genesis Durable 1</b> achieved one real cross-tenant exchange, but its scheduling and disclosure targets were never accepted.</li>
+</ul>
+<p>Two delivered cases show partial forms of the same problem. In the editor case, the broad initial brief never named a repository deliverable. The CE ran a scratch experiment and stopped, and work resumed only after the Operator named runnable evaluations as the deliverable. The obeya helped with visibility, but it was not progress in itself. Before card notifications moved into the card-opening tool, two cards waited silently. Afterwards, all eight later Decision Owner cards recorded successful sends. Some cards asked for authority the team did not need, such as separate permission to open and then update an in-scope PR (3x issue #80).</p>
+</section>
+
+<section aria-labelledby="s6">
+<h2 id="s6">6 Comparison with a sequential agent workflow</h2>
+<p class="noindent">Super Simple Software Factory (SSSF) [15] runs plan, build and review in sequence. We compared the 3x and SSSF outputs on two tasks in the <code>mock-agents</code> repository (Table&nbsp;4). Both pilots were unblinded output comparisons, not matched workflow tests.</p>
+<div class="table">
+<table>
+  <caption><b>Table 4.</b> What each output could establish.</caption>
+  <thead><tr><th>Pilot</th><th>3x</th><th>SSSF</th></tr></thead>
+  <tbody>
+    <tr><th>Fixed-reply grading</th><td>Graded 60 saved replies twice per grader. Median latency 350 ms vs. 1,426 ms for the incumbent on 117 matched warm pairs (deployments as configured). Grade flips: 0/60 (95% upper bound 6.0%) vs. 3/59.</td><td>Regraded 599 replies and mapped disagreements to historical grades. Did not measure timing or repeatability. Dropping a row shrank the denominator with no warning.</td></tr>
+    <tr><th>Question formats</th><td>Final version deferred on exact ties and exited nonzero on repeated failure. 138 offline tests passed.</td><td>Readable disagreement report. A 50/50 answer still counted as keep, and a failing classifier ran all 15 calls. 135 tests passed.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The first pilot favors 3x's matched measurement design, and SSSF's broader diagnostic report. The second favors 3x's final tool on the reviewed failure cases. However, 3x's <em>first</em> version had the same two weaknesses, and it fixed them only after a human-directed revision round. SSSF, for its part, received a clearer brief up front. Neither tool validated character voice (L3). Test counts describe what ran, not quality.</p>
+</section>
+
+<section aria-labelledby="s7">
+<h2 id="s7">7 Discussion</h2>
+<h3>7.1 Rival explanations</h3>
+<p class="noindent"><b>Model capability, not organization.</b> The underlying models are strong. Gains attributed to practices may instead come from model capability, and from prompt and tool defaults. The SSSF editor pilot used the same engineering model (Claude Opus 5.5) and still showed the same failure modes as 3x's first version. This suggests the human review round, not the workflow, closed the gap.</p>
+<p><b>Operator skill.</b> One Operator, who was also the DO in most cases, ran every case and repaired the factory between them. Low intervention counts may reflect the Operator's growing familiarity with the system, not its autonomy.</p>
+<p><b>Task selection.</b> Most deliveries were small, greenfield or tool-building tasks in repositories the DO owned. All three non-deliveries involved external systems. P4 and task difficulty are confounded.</p>
+<h3>7.2 Implications for human teams</h3>
+<p class="noindent">The practices with the most direct evidence are cheap and need no agents: probe a risky interface with both sides before building in depth; have someone who did not build a change check the exact revision from a clean checkout; and state the deliverable and the limit of its evidence before starting. The waiting times in Table&nbsp;3 also suggest a TPDS lesson about the chief engineer that predates agents. A design organization moves at the speed of its decisions, so authority must be reachable and its decisions few.</p>
+</section>
+
+<section aria-labelledby="s8">
+<h2 id="s8">8 Threats to validity</h2>
+<p class="noindent">We follow the classification of Wohlin et al. [7].</p>
+<p><b>Construct.</b> The outcome measures are proxies. L1 and L2 measure delivery and reproducibility, not whether the result helped a customer. Process times come from retros written by participants, and their definitions vary.</p>
+<p><b>Internal.</b> The model was revised in response to the same runs we examined. Propositions were formed after the fact. Two cases (Agent cost, Obeya sets) changed 3x itself. Reviewers were not blinded. As Peri&scaron;i&cacute; et al. warn for team simulators [14], the same data shaped and now evaluates the model.</p>
+<p><b>External.</b> There was one Decision Owner, one Operator, a small set of repositories, and mostly small tasks. The study has no calibration against human teams, unlike Spasic and Onggo [13]. Agent behavior may not transfer to human organizations.</p>
+<p><b>Reliability and researcher bias.</b> All authors participated in or depended on the work. Two authors are language models of the kind the study examines. The second model's revision checked the draft's claims against records; it is not an independent replication. Event stores are not published.</p>
+</section>
+
+<section aria-labelledby="s9">
+<h2 id="s9">9 Future work</h2>
+<p class="noindent"><b>Human-team pilot.</b> Give one willing team a bounded change that has a reachable customer and a risky handoff. Agree in advance what should ship and how an independent reviewer will test useful behavior. Keep the team's merge process and introduce only three practices: a named integrator, an early interface probe, and a fresh-checkout review. Record interventions and whether the result helped in use (L3).</p>
+<p><b>Matched workflow comparison.</b> Run 3x and SSSF from the same brief, base, evidence, model versions and provider routes, with equal opportunity to revise after review. Save first and final outputs, and score both blind on held-out tasks, with design method as the factor and quality as the outcome [7]. Isolating any single practice, such as SBCE, needs its own comparison. The protocol is in the 3x repository (<code>docs/compare-runs.md</code>).</p>
+</section>
+
+<section aria-labelledby="s10">
+<h2 id="s10">10 Conclusion</h2>
+<p class="noindent">An executable TPDS-style organization of agents and one human delivered 10 of 13 projects at independently checked revisions. The clearest benefits came from exercising interfaces before completion and checking exact revisions independently. The clearest failures came from authority, access and framing, not engineering. These findings justify a bounded pilot of those practices with a human team. They do not show that 3x produces better software than a task-driven workflow, the question its design exists to test.</p>
+</section>
+
+<section class="backmatter" aria-labelledby="s11">
+<h2 id="s11">Declarations</h2>
+<p class="noindent"><b><i>Author contributions.</i></b> I.&nbsp;Philpot: conceptualization, investigation (as Decision Owner), supervision, writing&nbsp;&ndash; review. GPT 6.2 Sol: investigation support (operating and reviewing selected runs), data curation, writing&nbsp;&ndash; original draft. Claude Opus 5.5: validation against retros and repository records, literature grounding, restructuring into the present form, writing&nbsp;&ndash; review and editing. Claude Opus 5.5 did not operate any of the runs.</p>
+<p class="noindent"><b><i>Use of AI.</i></b> Two authors are language-model agents in the Pi 1.8.0 harness. All quantitative claims were checked against retros and public pull requests. The human author is accountable for the content.</p>
+<p class="noindent"><b><i>Data availability.</i></b> Retrospectives, the comparison playbook and the source of the model are in the 3x repository. Hosted deliveries are public pull requests (Appendix&nbsp;A). Obeya event stores and retained live evidence are not published.</p>
+<p class="noindent"><b><i>Competing interests.</i></b> The authors built and operate 3x.</p>
+</section>
+
+<section aria-labelledby="refs">
+<h2 id="refs">References</h2>
+<ol class="refs">
+  <li id="r1">J. M. Morgan and J. K. Liker. 2006. <i>The Toyota Product Development System: Integrating People, Process, and Technology</i>. Productivity Press.</li>
+  <li id="r2">A. C. Ward. 2007. <i>Lean Product and Process Development</i>. Lean Enterprise Institute.</li>
+  <li id="r3">M. Poppendieck and T. Poppendieck. 2003. <i>Lean Software Development: An Agile Toolkit</i>. Addison-Wesley.</li>
+  <li id="r4">D. G. Reinertsen. 2009. <i>The Principles of Product Development Flow</i>. Celeritas.</li>
+  <li id="r5">M. Fowler. 2005. The New Methodology. <a href="https://martinfowler.com/articles/newMethodology.html">martinfowler.com</a>. (Discusses J. W. Reeves, &ldquo;What is software design?&rdquo;, 1992.)</li>
+  <li id="r6">R. K. Yin. 2018. <i>Case Study Research and Applications: Design and Methods</i> (6th ed.). SAGE.</li>
+  <li id="r7">C. Wohlin, P. Runeson, M. H&ouml;st, M. C. Ohlsson, B. Regnell, and A. Wessl&eacute;n. 2012. <i>Experimentation in Software Engineering</i>. Springer.</li>
+  <li id="r8">V. Grimm et al. 2020. The ODD protocol for describing agent-based and other simulation models: A second update. <i>JASSS</i> 23, 2, 7. <a href="https://doi.org/10.18564/jasss.4259">doi:10.18564/jasss.4259</a></li>
+  <li id="r9">J. S. Park, J. C. O'Brien, C. J. Cai, M. R. Morris, P. Liang, and M. S. Bernstein. 2023. Generative agents: Interactive simulacra of human behavior. In <i>Proc. UIST '23</i>. <a href="https://arxiv.org/abs/2304.03442">arXiv:2304.03442</a></li>
+  <li id="r10">A. S. Vezhnevets et al. 2023. Generative agent-based modeling with actions grounded in physical, social, or digital space using Concordia. <a href="https://arxiv.org/abs/2312.03664">arXiv:2312.03664</a></li>
+  <li id="r11">&Ouml;. G&uuml;rcan. 2024. LLM-augmented agent-based modelling for social simulations: Challenges and opportunities. <a href="https://arxiv.org/abs/2405.06700">arXiv:2405.06700</a></li>
+  <li id="r12">Y. Lu, A. Aleta, C. Du, L. Shi, and Y. Moreno. 2024. Generative agent-based models for complex systems research: A review. <a href="https://arxiv.org/abs/2408.09175">arXiv:2408.09175</a></li>
+  <li id="r13">B. Spasic and B. S. Onggo. 2012. Agent-based simulation of the software development process: A case study at AVL. In <i>Proc. Winter Simulation Conference</i>, 3646&ndash;3656.</li>
+  <li id="r14">M. M. Peri&scaron;i&cacute;, M. &Scaron;torga, and V. Podobnik. 2018. Agent-based modelling and simulation of product development teams. <i>Tehni&ccaron;ki vjesnik</i> 25, Suppl. 2, 524&ndash;532. <a href="https://doi.org/10.17559/TV-20170912134413">doi:10.17559/TV-20170912134413</a></li>
+  <li id="r15">disler. Super Simple Software Factory. <a href="https://github.com/disler/super-simple-software-factory">github.com/disler/super-simple-software-factory</a>, commit <code>de31374</code>.</li>
+</ol>
+</section>
+
+</div>
+
+<section class="wide" aria-labelledby="appA">
+<h2 id="appA" style="font:700 10pt Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:14pt 0 4pt">Appendix A. Case inventory</h2>
+<div class="table">
+<table>
+  <caption><b>Table A1.</b> The 13 project records, their closure outcomes and the limits of their evidence. Links are the audit trail.</caption>
+  <thead><tr><th>Case</th><th>Outcome</th><th>Level</th><th>Limit of the evidence</th></tr></thead>
+  <tbody>
+    <tr><th>Genesis Durable 1</th><td>No delivery (draft MR)</td><td>&mdash;</td><td>One real cross-tenant exchange; scheduling and disclosure not accepted.</td></tr>
+    <tr><th>Genesis Durable 2</th><td>No delivery</td><td>&mdash;</td><td>Stopped at preflight; evidence depended on external owners.</td></tr>
+    <tr><th>LiteLLM + Keycloak</th><td>No delivery</td><td>&mdash;</td><td>Fixture and image staging useful; runtime proof did not pass.</td></tr>
+    <tr><th>Mock users</th><td>Local fast-forward <code>51223d5</code></td><td>L2</td><td>Small CLI/API; customer answers delegated to Operator.</td></tr>
+    <tr><th>Short links 1</th><td>Local fast-forward <code>5bd9672</code></td><td>L2</td><td>Personal tool; persona session found sharing gap; team sharing deferred.</td></tr>
+    <tr><th>Short links 2</th><td>Local fast-forward <code>eb4ecae</code></td><td>L2</td><td>Repeat request with prior evidence; no live persona session.</td></tr>
+    <tr><th>Mock agents</th><td><a href="https://github.com/ipdelete/mock-agents/pull/1">PR #1 merged</a></td><td>L2</td><td>Offline API and CLI; voice not validated.</td></tr>
+    <tr><th>Mock-agent evals</th><td><a href="https://github.com/ipdelete/mock-agents/pull/2">PR #2 merged</a></td><td>L2</td><td>Eval harness checked; follow-up PR #3 withdrawn.</td></tr>
+    <tr><th>Regression harness</th><td><a href="https://github.com/ipdelete/mock-agents/pull/4">PR #4 merged</a></td><td>L2</td><td>Worked on fitted tone probes; generalization open. First study stage.</td></tr>
+    <tr><th>Agent cost</th><td>3x PR #53 merged</td><td>L2</td><td>Changed 3x itself; live cross-check initially open.</td></tr>
+    <tr><th>Obeya sets</th><td>3x PR #48 merged</td><td>L2</td><td>Changed 3x itself; no proof the practice reduces rework.</td></tr>
+    <tr><th>Fixed-reply Clef</th><td><a href="https://github.com/ipdelete/mock-agents/pull/6">PR #6 merged</a></td><td>L2</td><td>Speed and repeatability on saved replies; voice validity open.</td></tr>
+    <tr><th>Editor Clef formats</th><td><a href="https://github.com/ipdelete/mock-agents/pull/7">PR #7 merged</a></td><td>L2</td><td>Opt-in tooling checked after human-directed fixes; no claim on real-edit voice.</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+</div>
+</body>
+</html>
